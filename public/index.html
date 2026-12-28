@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Kinlo — private, together</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main id="auth-view" class="auth-layout">
+    <section class="auth-panel">
+      <a class="brand brand-auth" href="/" aria-label="Kinlo home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5c-10.2 0-18.5 7.7-18.5 17.3 0 4.1 1.6 7.9 4.3 10.8L8 42l9.3-3.1c2.1.8 4.4 1.2 6.7 1.2 10.2 0 18.5-7.7 18.5-17.3S34.2 5.5 24 5.5Z"/><circle cx="18" cy="22" r="2.2"/><circle cx="30" cy="22" r="2.2"/><path d="M19 29c1.5 1.9 3.2 2.8 5 2.8s3.5-.9 5-2.8"/></svg></span>
+        <span>kinlo<span class="brand-dot">.</span></span>
+      </a>
+      <div class="auth-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> A little more private</span>
+        <h1>Good conversations<br><em>stay yours.</em></h1>
+        <p>Make room for the people who matter, and keep the little things just between you.</p>
+        <p class="preview-disclosure"><span aria-hidden="true">✳</span><span><strong>Preview build:</strong> Kinlo’s message encryption hasn’t had an independent security review. Don’t use it for sensitive conversations.</span></p>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab selected" id="tab-sign-in" role="tab" aria-selected="true" type="button">Sign in</button>
+          <button class="auth-tab" id="tab-create" role="tab" aria-selected="false" type="button">Create account</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <div id="register-fields" class="field-stack" hidden>
+            <label class="field-label" for="username">Username</label>
+            <div class="input-wrap"><span class="input-prefix">@</span><input id="username" name="username" autocomplete="username" placeholder="yourname" maxlength="24"></div>
+            <label class="field-label" for="display-name">What should we call you?</label>
+            <div class="input-wrap"><input id="display-name" name="displayName" autocomplete="nickname" placeholder="Display name" maxlength="48"></div>
+          </div>
+          <div class="field-stack">
+            <label class="field-label" for="email">Email address</label>
+            <div class="input-wrap"><span class="input-icon" aria-hidden="true">✳</span><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <label class="field-label" for="password">Password</label>
+            <div class="input-wrap"><span class="input-icon lock-icon" aria-hidden="true">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 12 characters" required minlength="12"><button type="button" id="toggle-password" class="input-trailing" aria-label="Show password">Show</button></div>
+          </div>
+          <p id="auth-error" class="form-message" aria-live="polite"></p>
+          <button id="auth-submit" class="primary-button full-button" type="submit"><span>Continue</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="legal-line">By continuing, you agree to keep this a kind place.</p>
+      </div>
+      <footer class="auth-footer"><span>© 2026 Kinlo</span><span>Made for the people in your pocket.</span></footer>
+    </section>
+    <aside class="auth-art" aria-label="A quiet place for your conversations">
+      <div class="art-top"><span>YOUR CORNER OF THE INTERNET</span><span>01 — PRIVATE BY DESIGN</span></div>
+      <div class="art-scene">
+        <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
+        <div class="art-window"><div class="window-mullion"></div><div class="window-mullion horizontal"></div><div class="window-sill"></div></div>
+        <div class="art-plant plant-left"><i></i><i></i><i></i><b></b></div>
+        <div class="art-plant plant-right"><i></i><i></i><i></i><b></b></div>
+        <div class="note-card note-back"><span class="tiny-mark">✦</span><span>just between<br>us two</span></div>
+        <div class="note-card note-front"><div class="note-top"><span class="mini-avatar">m</span><span>mira</span><span>now</span></div><p>made it home<br>safe & sound ♡</p><span class="note-check">✓✓</span></div>
+        <div class="art-bubble bubble-left">little things ✿</div><div class="art-bubble bubble-right">just us<span>↗</span></div>
+      </div>
+      <div class="art-caption"><strong>Small moments. Safe place.</strong><span>End-to-end encrypted on your device.</span></div>
+      <div class="art-decoration deco-a">✳</div><div class="art-decoration deco-b">✦</div>
+    </aside>
+  </main>
+
+  <main id="otp-view" class="otp-layout" hidden>
+    <a class="brand otp-brand" href="/" aria-label="Kinlo home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5c-10.2 0-18.5 7.7-18.5 17.3 0 4.1 1.6 7.9 4.3 10.8L8 42l9.3-3.1c2.1.8 4.4 1.2 6.7 1.2 10.2 0 18.5-7.7 18.5-17.3S34.2 5.5 24 5.5Z"/><circle cx="18" cy="22" r="2.2"/><circle cx="30" cy="22" r="2.2"/><path d="M19 29c1.5 1.9 3.2 2.8 5 2.8s3.5-.9 5-2.8"/></svg></span><span>kinlo<span class="brand-dot">.</span></span></a>
+    <section class="otp-card">
+      <button id="otp-back" class="back-link" type="button">← <span>Back</span></button>
+      <div class="otp-illustration"><span class="mail-envelope">✉</span><span class="mail-spark">✦</span></div>
+      <span class="eyebrow">ONE QUICK CHECK</span>
+      <h1>Check your<br>inbox.</h1>
+      <p>We sent a six-digit sign-in code to <strong id="otp-email">your email</strong>. <span id="otp-validity">It’s good for five minutes.</span></p>
+      <form id="otp-form">
+        <label class="field-label" for="otp-0">Your 6-digit code</label>
+        <div class="otp-inputs" role="group" aria-label="Six digit verification code">
+          <input id="otp-0" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit one" maxlength="1" pattern="[0-9]*">
+          <input id="otp-1" inputmode="numeric" aria-label="Digit two" maxlength="1" pattern="[0-9]*">
+          <input id="otp-2" inputmode="numeric" aria-label="Digit three" maxlength="1" pattern="[0-9]*">
+          <span class="otp-gap" aria-hidden="true">·</span>
+          <input id="otp-3" inputmode="numeric" aria-label="Digit four" maxlength="1" pattern="[0-9]*">
+          <input id="otp-4" inputmode="numeric" aria-label="Digit five" maxlength="1" pattern="[0-9]*">
+          <input id="otp-5" inputmode="numeric" aria-label="Digit six" maxlength="1" pattern="[0-9]*">
+        </div>
+        <p id="otp-error" class="form-message" aria-live="polite"></p>
+        <button id="otp-submit" class="primary-button full-button" type="submit"><span>Verify email</span><span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="resend-line">Didn’t get it? <button id="resend-button" class="text-button" type="button" disabled>Resend in <span id="resend-countdown">60</span>s</button></p>
+    </section>
+    <div class="otp-foot"><span>Kinlo keeps your conversations between you.</span><span>End-to-end encrypted <b>·</b> Always personal</span></div>
+  </main>
+
+  <main id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <header class="sidebar-header">
+        <a class="brand brand-small" href="/" aria-label="Kinlo home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5c-10.2 0-18.5 7.7-18.5 17.3 0 4.1 1.6 7.9 4.3 10.8L8 42l9.3-3.1c2.1.8 4.4 1.2 6.7 1.2 10.2 0 18.5-7.7 18.5-17.3S34.2 5.5 24 5.5Z"/><circle cx="18" cy="22" r="2.2"/><circle cx="30" cy="22" r="2.2"/><path d="M19 29c1.5 1.9 3.2 2.8 5 2.8s3.5-.9 5-2.8"/></svg></span><span>kinlo<span class="brand-dot">.</span></span></a>
+        <button id="open-settings" class="icon-button settings-trigger" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.2.9-1.2 2.1-1.5-.4a7.7 7.7 0 0 1-1.5.9l-.3 1.6h-2.4l-.5-1.5a7.7 7.7 0 0 1-1.7 0l-.8 1.3-2.2-.8.2-1.6a7.7 7.7 0 0 1-1.2-1.3l-1.6.1-.7-2.3 1.3-.8a7.7 7.7 0 0 1 0-1.7l-1.3-.8.8-2.2 1.6.2a7.7 7.7 0 0 1 1.2-1.2l-.1-1.6 2.3-.7.8 1.3a7.7 7.7 0 0 1 1.7 0l.8-1.3 2.2.8-.2 1.6a7.7 7.7 0 0 1 1.2 1.2l1.6-.1.7 2.3-1.3.8a7.7 7.7 0 0 1 0 1.7Z"/></svg></button>
+      </header>
+      <div class="sidebar-profile">
+        <button id="current-avatar" class="avatar avatar-current" type="button" aria-label="Open profile settings"><span>k</span><i></i></button>
+        <div class="current-profile-copy"><strong id="current-display">Your profile</strong><span id="current-username">@username</span></div>
+        <div class="privacy-pill"><span></span> private</div>
+      </div>
+      <form id="search-form" class="search-form" autocomplete="off">
+        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg><input id="user-search" type="search" placeholder="Find someone by @username" aria-label="Search exact username"><kbd>⌘ K</kbd></label>
+        <div id="search-result" class="search-result" hidden></div>
+      </form>
+      <div class="list-heading"><span>YOUR CHATS</span><span id="chat-count" class="count-badge">0</span></div>
+      <nav id="conversation-list" class="conversation-list" aria-label="Conversations"></nav>
+      <div class="sidebar-bottom"><div class="encryption-note"><span class="tiny-lock">⌑</span><span><strong>End-to-end encrypted</strong><small>Only you and your people can read messages</small></span></div><button id="mobile-new-chat" class="mobile-add" type="button" aria-label="Find a person">+</button></div>
+    </aside>
+    <section id="chat-stage" class="chat-stage">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-art"><div class="empty-paper empty-paper-back">✿</div><div class="empty-paper"><span class="empty-face">☺</span><i>✦</i></div><div class="empty-spark spark-one">✳</div><div class="empty-spark spark-two">✦</div></div>
+        <span class="eyebrow">A NOTE FROM US TO YOU</span><h1>A little corner<br>of your own.</h1><p>Pick a conversation to settle in, or find someone by their exact username.</p>
+        <div class="empty-security"><span>⌑</span> Messages are encrypted on your device before they travel.</div>
+      </div>
+      <section id="chat-view" class="chat-view" hidden>
+        <header class="chat-header">
+          <button id="mobile-back" class="icon-button mobile-back" type="button" aria-label="Back to conversations"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button id="peer-avatar" class="avatar chat-avatar" type="button" aria-label="View profile"><span>m</span></button>
+          <div class="chat-title"><strong id="chat-title">Conversation</strong><span id="chat-subtitle">End-to-end encrypted</span></div>
+          <div class="chat-header-actions"><span class="encrypted-label"><span>⌑</span> encrypted</span><button id="chat-options" class="icon-button" type="button" aria-label="Conversation settings" title="Conversation settings"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button></div>
+        </header>
+        <div id="message-scroll" class="message-scroll wallpaper-paper"><div id="messages" class="messages"></div><div id="typing-indicator" class="typing-indicator" hidden></div></div>
+        <div id="reply-preview" class="reply-preview" hidden></div>
+        <form id="composer-form" class="composer-form">
+          <button id="emoji-button" class="composer-icon" type="button" aria-label="Add emoji" title="Add emoji">☺</button>
+          <button id="attachment-button" class="composer-icon attach-icon" type="button" aria-label="Attach encrypted file" title="Attach file">＋</button>
+          <input id="attachment-input" type="file" hidden>
+          <textarea id="message-input" rows="1" maxlength="10000" placeholder="Write a little something…" aria-label="Message"></textarea>
+          <button id="send-button" class="send-button" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="m4 12 16-8-5.8 16-3.1-6.1L4 12Z"/><path d="m11.1 13.9 4.2-4.2"/></svg></button>
+        </form>
+        <div class="composer-foot"><span>Return to send</span><span><i></i> Private by design</span></div>
+      </section>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog id="settings-dialog" class="settings-dialog">
+    <form method="dialog"><button class="dialog-close icon-button" aria-label="Close settings">×</button></form>
+    <div class="settings-heading"><span class="eyebrow">YOUR KINLO</span><h2>Settings</h2><p>Make this little corner feel like yours.</p></div>
+    <div class="settings-layout">
+      <nav class="settings-nav" aria-label="Settings sections"><button class="settings-nav-item active" data-settings-section="account" type="button">♙ <span>Account</span></button><button class="settings-nav-item" data-settings-section="appearance" type="button">◐ <span>Appearance</span></button><button class="settings-nav-item" data-settings-section="privacy" type="button">⌑ <span>Privacy</span></button><button class="settings-nav-item" data-settings-section="security" type="button">✳ <span>Security</span></button></nav>
+      <div class="settings-content">
+        <section class="settings-section" data-settings-page="account"><div class="settings-section-title"><h3>Your profile</h3><p>The details people see when they find you.</p></div>
+          <div class="profile-edit"><button id="settings-avatar" class="avatar settings-avatar" type="button"><span>k</span></button><div><strong>Profile picture</strong><p>Choose a photo from this device.</p><label class="text-button file-label">Change photo<input id="profile-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label></div></div>
+          <form id="profile-form" class="settings-form"><label>Display name<input id="settings-display" maxlength="48"></label><label>Username<div class="input-wrap settings-username"><span class="input-prefix">@</span><input id="settings-username" maxlength="24"></div></label><label>Status<input id="settings-status" maxlength="80" placeholder="A little line about you"></label><button class="primary-button settings-save" type="submit">Save profile <span>↗</span></button></form>
+          <div class="settings-section-title password-title"><h3>Change password</h3><p>Your encrypted key bundle will be rewrapped on this device.</p></div><form id="password-form" class="settings-form"><label>Current password<input id="current-password" type="password" autocomplete="current-password"></label><label>New password<input id="new-password" type="password" autocomplete="new-password" minlength="12"></label><button class="outline-button" type="submit">Update password</button></form>
+        </section>
+        <section class="settings-section" data-settings-page="appearance" hidden><div class="settings-section-title"><h3>Appearance</h3><p>Soft edges, comfortable contrast.</p></div><label class="setting-control"><span><strong>Color theme</strong><small>Use a light, dark, or system appearance.</small></span><select id="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="setting-control"><span><strong>Message size</strong><small>Adjust the reading size.</small></span><select id="font-size-select"><option value="14">Small</option><option value="16">Comfortable</option><option value="18">Large</option><option value="20">Extra large</option></select></label><div class="settings-section-title wallpaper-title"><h3>Chat background</h3><p>A calm little backdrop for your messages.</p></div><div class="wallpaper-choices"><button data-wallpaper="paper" class="wallpaper-choice wallpaper-paper selected" aria-label="Paper background" type="button"></button><button data-wallpaper="sage" class="wallpaper-choice wallpaper-sage" aria-label="Sage background" type="button"></button><button data-wallpaper="sky" class="wallpaper-choice wallpaper-sky" aria-label="Sky background" type="button"></button><button data-wallpaper="night" class="wallpaper-choice wallpaper-night" aria-label="Night background" type="button"></button></div></section>
+        <section class="settings-section" data-settings-page="privacy" hidden><div class="settings-section-title"><h3>Privacy</h3><p>Choose what others can see.</p></div><label class="setting-control"><span><strong>Show when you’re around</strong><small>Let your contacts see your recent activity.</small></span><input id="online-toggle" class="switch" type="checkbox"></label><label class="setting-control"><span><strong>Message notifications</strong><small>Allow this device to show message alerts.</small></span><input id="notification-toggle" class="switch" type="checkbox"></label><div class="info-card"><span>⌑</span><div><strong>Private conversation search</strong><p>People can find you only by typing your exact username. Kinlo never offers email or name search.</p></div></div><div class="info-card"><span>✳</span><div><strong>What the server can see</strong><p>Kinlo stores encrypted message envelopes and delivery details. Your device holds the private key.</p></div></div></section>
+        <section class="settings-section" data-settings-page="security" hidden><div class="settings-section-title"><h3>Your security</h3><p>A clear view of what protects this account.</p></div><div class="security-row"><span class="security-icon">⌑</span><div><strong>End-to-end encryption · preview</strong><p>Messages are encrypted on your device with Web Crypto and the recipient’s public key. This custom protocol has not been independently reviewed.</p></div><span class="status-tag">ON</span></div><div class="security-row"><span class="security-icon">✉</span><div><strong>Email verification</strong><p>Six-digit codes expire after five minutes and can be used once.</p></div><span class="status-tag">ON</span></div><div class="security-row"><span class="security-icon">◈</span><div><strong>Private key storage</strong><p>Your private key is encrypted with a password-derived key before it reaches the server.</p></div><span class="status-tag">ON</span></div><div class="info-card security-note"><span>✦</span><div><strong>One device at a time, for now</strong><p>Kinlo does not yet provide multi-device key sync or a recovery key. Keep your password safe; the server cannot restore your private key.</p></div></div><button id="logout-button" class="outline-button logout-button" type="button">Sign out</button></section>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="unlock-dialog" class="unlock-dialog"><div class="unlock-mark">⌑</div><span class="eyebrow">WELCOME BACK</span><h2>Unlock your<br>private key.</h2><p>Your message key is encrypted with your password. It’s unlocked only in this browser.</p><form id="unlock-form"><label class="field-label" for="unlock-password">Account password</label><div class="input-wrap"><input id="unlock-password" type="password" autocomplete="current-password" required></div><p id="unlock-error" class="form-message" aria-live="polite"></p><button class="primary-button full-button" type="submit">Unlock messages <span>↗</span></button></form></dialog>
+  <dialog id="profile-dialog" class="profile-dialog"><form method="dialog"><button class="dialog-close icon-button" aria-label="Close profile">×</button></form><div id="profile-content"></div></dialog>
+</body>
+</html>

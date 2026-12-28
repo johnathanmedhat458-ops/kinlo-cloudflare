@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "kinlo-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "2c78fa39-549c-46af-8fd2-dd82112a4dc7",
       "migrations_dir": "migrations"
     }
   ],

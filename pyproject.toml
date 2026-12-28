@@ -1,0 +1,14 @@
+[project]
+name = "kinlo-cloudflare"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask>=3.1,<4",
+    "Pillow>=11,<13",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]

@@ -241,7 +241,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     def email_is_configured() -> bool:
         if cloudflare:
             env = worker_env()
-            return bool(env is not None and getattr(env, "EMAIL", None) and getattr(env, "EMAIL_FROM", None))
+            return bool(env is not None and getattr(env, "SMTP_PASSWORD", None) and getattr(env, "EMAIL_FROM", None))
         return bool(os.environ.get("SMTP_HOST") and os.environ.get("EMAIL_FROM"))
 
     @app.before_request
@@ -331,20 +331,34 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             return bool(test_sender(email, code))
         if cloudflare:
             from pyodide.ffi import run_sync
+            from workers import fetch
             env = worker_env()
-            if env is None or not getattr(env, "EMAIL", None) or not getattr(env, "EMAIL_FROM", None):
+            api_key = getattr(env, "SMTP_PASSWORD", None) if env is not None else None
+            sender = getattr(env, "EMAIL_FROM", None) if env is not None else None
+            if not api_key or not sender:
                 return False
             message = {
-                "to": email,
-                "from": str(env.EMAIL_FROM),
+                "from": str(sender),
+                "to": [email],
                 "subject": "Your Kinlo sign-in code",
                 "text": f"Your Kinlo verification code is {code}. It expires in five minutes.\n\nIf you did not request it, you can ignore this message.",
             }
             try:
-                run_sync(env.EMAIL.send(message))
-                return True
+                response = run_sync(fetch(
+                    "https://api.resend.com/emails",
+                    method="POST",
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    body=json.dumps(message),
+                ))
+                if 200 <= int(response.status) < 300:
+                    return True
+                app.logger.warning("Resend email delivery failed (HTTP %s)", response.status)
+                return False
             except Exception:
-                app.logger.warning("Cloudflare Email Service delivery failed")
+                app.logger.warning("Resend email delivery failed")
                 return False
         host = os.environ.get("SMTP_HOST")
         sender = os.environ.get("EMAIL_FROM")

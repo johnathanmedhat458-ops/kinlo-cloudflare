@@ -2,7 +2,7 @@
 
 Kinlo is a small, self-hostable private messaging app with a warm, illustrated identity. It has a Flask/SQLite backend and a mobile-first browser client. The server stores message envelopes and encrypted attachment bytes; the browser creates and opens message content.
 
-For the Cloudflare Workers version in this folder, follow [CLOUDFLARE.md](CLOUDFLARE.md). It uses D1 and R2 instead of the local SQLite and upload directories described below.
+For the Cloudflare Workers version in this folder, follow [CLOUDFLARE.md](CLOUDFLARE.md). It uses D1 for persistent records and media instead of local SQLite and upload directories.
 
 ## Run locally
 

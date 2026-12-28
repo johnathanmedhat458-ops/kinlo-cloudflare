@@ -211,20 +211,32 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         from pyodide.ffi import run_sync
         env = worker_env()
         if env is None:
-            raise RuntimeError("Cloudflare R2 binding is unavailable.")
-        run_sync(env.MEDIA.put(key, content))
+            raise RuntimeError("Cloudflare D1 binding is unavailable.")
+        # Keep each row small enough for D1 and batch writes to limit subrequests.
+        chunk_size = 16 * 1024
+        chunks = [content[start:start + chunk_size] for start in range(0, len(content), chunk_size)] or [b""]
+        run_sync(env.DB.prepare("DELETE FROM media_objects WHERE key=?").bind(key).run())
+        statements = [
+            env.DB.prepare("INSERT INTO media_objects(key,chunk_index,content) VALUES(?,?,?)")
+            .bind(key, index, chunk)
+            for index, chunk in enumerate(chunks)
+        ]
+        for offset in range(0, len(statements), 50):
+            run_sync(env.DB.batch(statements[offset:offset + 50]))
 
     def get_media(key: str) -> bytes | None:
-        from pyodide.ffi import run_sync
-        env = worker_env()
-        if env is None:
-            raise RuntimeError("Cloudflare R2 binding is unavailable.")
-        stored = run_sync(env.MEDIA.get(key))
-        if stored is None:
+        summary = db().execute("SELECT MAX(chunk_index) AS last_chunk FROM media_objects WHERE key=?", (key,)).fetchone()
+        if not summary or summary["last_chunk"] is None:
             return None
-        body = run_sync(stored.arrayBuffer())
-        value = getattr(body, "to_py", None)
-        return bytes(value() if callable(value) else body)
+        pieces: list[bytes] = []
+        last_chunk = int(summary["last_chunk"])
+        for start in range(0, last_chunk + 1, 32):
+            rows = db().execute(
+                "SELECT content FROM media_objects WHERE key=? AND chunk_index>=? AND chunk_index<? ORDER BY chunk_index",
+                (key, start, start + 32),
+            ).fetchall()
+            pieces.extend(bytes(row["content"]) for row in rows)
+        return b"".join(pieces)
 
     def email_is_configured() -> bool:
         if cloudflare:

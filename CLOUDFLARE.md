@@ -1,6 +1,6 @@
 # Deploy Kinlo on Cloudflare Workers
 
-This copy runs the Flask app through Cloudflare's Python Workers WSGI adapter. It stores app records in D1, avatar and encrypted attachment bytes in R2, and sends OTP email through the Workers Email binding. The PythonAnywhere copy is separate.
+This copy runs the Flask app through Cloudflare's Python Workers WSGI adapter. It stores app records and chunked avatar/encrypted attachment bytes in D1, and sends OTP email through the Workers Email binding. The PythonAnywhere copy is separate.
 
 ## 1. Prepare Cloudflare resources
 
@@ -10,14 +10,13 @@ Install Node.js (for Wrangler) and `uv`, open a terminal in this folder, and sig
 uv run pywrangler login
 ```
 
-Create the database and media bucket:
+Create the database:
 
 ```sh
 uv run pywrangler d1 create kinlo-db
-uv run pywrangler r2 bucket create kinlo-media
 ```
 
-Copy the D1 database ID printed by the first command into `wrangler.jsonc`, replacing `REPLACE_WITH_D1_DATABASE_ID`. If you chose a different bucket name, update `bucket_name` there too.
+Copy the D1 database ID printed by the command into `wrangler.jsonc`, replacing `REPLACE_WITH_D1_DATABASE_ID`.
 
 Set up Cloudflare Email Sending for a sender domain and replace `EMAIL_FROM` in `wrangler.jsonc` with an address from that domain. The sending domain must be configured in Cloudflare Email Service.
 
@@ -56,7 +55,7 @@ Wrangler prints the public `workers.dev` address after deployment. Add a custom 
 
 ## Notes
 
-- Cloudflare Workers uses an ephemeral filesystem, so this copy does not use local SQLite files or local upload folders. D1 and R2 are the persistent stores.
+- Cloudflare Workers uses an ephemeral filesystem, so this copy does not use local SQLite files or local upload folders. D1 is the persistent store. Avatar and attachment bytes are split into small D1 rows so they do not need an R2 bucket.
 - Cloudflare Email Sending on Workers Free can send only to verified destination addresses. Public sign-up to arbitrary email addresses requires a plan that permits those recipients or a different transactional email provider.
 - Workers Free allows 10 ms CPU per request. Kinlo uses scrypt password hashing, which may exceed that limit on registration or login. If Cloudflare reports CPU limit errors, the current security settings need a compatible higher CPU allowance; do not lower password hashing cost just to hide that error.
 - Kinlo uses short polling for message updates on Cloudflare. The PythonAnywhere copy retains its existing transport settings.
